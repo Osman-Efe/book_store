@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitap Dünyası - Online Mağaza</title>
+    <link rel="icon" type="image/svg+xml" href="../image/icons/favicon.svg">
+    <link rel="stylesheet" href="../CSS/tailwind.css">
+    <link rel="stylesheet" href="../CSS/main_page.css">
+</head>
+<body class="m-0 min-h-screen flex flex-col bg-[#f4f6f9] text-slate-800 antialiased">
+
+    <header class="bg-navy text-white px-4 sm:px-6 py-4 sm:py-5">
+        <div class="max-w-[1320px] mx-auto relative flex items-center justify-start sm:justify-center pr-14 sm:pr-0">
+            <a href="main_page.html" class="text-inherit no-underline text-left sm:text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+                <h1 class="m-0 mb-1 text-2xl sm:text-[34px] font-bold tracking-tight leading-tight">Kitap Dünyası</h1>
+                <p class="m-0 text-sm text-white/80">Aradığın kitap bir tık uzağında</p>
+            </a>
+
+            <button type="button" id="cart-open-btn" aria-label="Sepeti aç"
+                class="cart-icon-container absolute right-0 top-1/2 -translate-y-1/2 bg-accent hover:bg-accent-dark hover:scale-105 border-0 w-11 h-11 rounded-full inline-flex items-center justify-center cursor-pointer shadow-lg transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                <svg class="w-5 h-5 stroke-white fill-none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+                <span id="cart-count" aria-live="polite"
+                    class="absolute -top-1 -right-1 bg-[#e63946] text-white text-[11px] font-bold min-w-[19px] h-[19px] px-1 rounded-full inline-flex items-center justify-center">0</span>
+            </button>
+        </div>
+    </header>
+
+    <nav aria-label="Ana menü"
+        class="bg-navy-dark flex justify-center flex-wrap gap-5 sm:gap-7 px-5 py-3 sticky top-0 z-20 shadow-md">
+        <a href="main_page.html" aria-current="page"
+            class="text-accent border-b-2 border-accent font-semibold text-[15px] px-1 py-0.5 no-underline transition-colors">Ana Sayfa</a>
+        <a href="categories.html"
+            class="text-white/90 hover:text-accent border-b-2 border-transparent hover:border-accent font-semibold text-[15px] px-1 py-0.5 no-underline transition-colors">Kategoriler</a>
+        <a href="#books"
+            class="text-white/90 hover:text-accent border-b-2 border-transparent hover:border-accent font-semibold text-[15px] px-1 py-0.5 no-underline transition-colors">Çok Satanlar</a>
+        <a href="#contact"
+            class="text-white/90 hover:text-accent border-b-2 border-transparent hover:border-accent font-semibold text-[15px] px-1 py-0.5 no-underline transition-colors">İletişim</a>
+    </nav>
+
+    <main id="home" class="flex-1 w-full max-w-[1320px] mx-auto mt-5 md:mt-7 mb-12 px-5 flex flex-col gap-8 md:gap-10">
+
+        <section aria-label="Öne çıkan kampanya"
+            class="hero-banner rounded-[14px] px-6 py-9 md:px-10 md:py-12 text-white text-center shadow-lg">
+            <div class="max-w-[680px] mx-auto">
+                <span class="inline-block bg-accent text-white px-3.5 py-1 rounded-full text-xs font-bold tracking-wider">FIRSAT AYLARI</span>
+                <h2 class="mt-4 mb-2.5 text-2xl sm:text-4xl font-bold leading-tight">Seçili Kitaplarda %30'a Varan İndirimler!</h2>
+                <p class="m-0 mb-6 text-base text-[#d6e0ec]">Dünya klasikleri, distopyalar ve Türk edebiyatının seçkin eserlerini hemen keşfedin.</p>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <a href="categories.html"
+                        class="inline-flex items-center justify-center px-7 py-3 rounded-full text-[15px] font-bold no-underline bg-accent hover:bg-accent-dark hover:-translate-y-0.5 text-white shadow-lg transition-all">Şimdi Alışveriş Yap</a>
+                    <a href="#books"
+                        class="inline-flex items-center justify-center px-7 py-3 rounded-full text-[15px] font-bold no-underline bg-white/15 hover:bg-white/25 hover:-translate-y-0.5 text-white border border-white/30 transition-all">Çok Satanları İncele</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="flex flex-col gap-4" aria-labelledby="featured-categories-heading">
+            <div class="flex items-baseline justify-between gap-4">
+                <h2 id="featured-categories-heading" class="m-0 text-xl sm:text-2xl font-bold text-navy">Kategorileri Keşfet</h2>
+                <a href="categories.html" class="text-accent-dark hover:underline font-semibold text-sm whitespace-nowrap no-underline">Tüm Kategoriler &rarr;</a>
+            </div>
+            <div class="grid grid-cols-[repeat(auto-fill,minmax(210px,1fr))] gap-4" id="home-categories-grid"></div>
+        </section>
+
+        <section id="books" class="flex flex-col gap-4" aria-labelledby="bestsellers-heading">
+            <div class="flex items-baseline justify-between gap-4">
+                <h2 id="bestsellers-heading" class="m-0 text-xl sm:text-2xl font-bold text-navy">En Çok Satanlar</h2>
+                <a href="categories.html" class="text-accent-dark hover:underline font-semibold text-sm whitespace-nowrap no-underline">Tümünü Gör &rarr;</a>
+            </div>
+
+            <div class="relative flex items-center px-4 md:px-7">
+                <button type="button" aria-label="Önceki kitaplar"
+                    class="prev-btn absolute left-0 top-1/2 -translate-y-1/2 bg-navy hover:bg-accent hover:scale-105 text-white border-0 w-10 h-10 md:w-11 md:h-11 rounded-full text-base md:text-lg cursor-pointer inline-flex items-center justify-center z-10 shadow-md transition-all">&#10094;</button>
+                <div class="book-container no-scrollbar flex flex-nowrap gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth pt-3 pb-5 px-1.5 w-full" aria-live="polite"></div>
+                <button type="button" aria-label="Sonraki kitaplar"
+                    class="next-btn absolute right-0 top-1/2 -translate-y-1/2 bg-navy hover:bg-accent hover:scale-105 text-white border-0 w-10 h-10 md:w-11 md:h-11 rounded-full text-base md:text-lg cursor-pointer inline-flex items-center justify-center z-10 shadow-md transition-all">&#10095;</button>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="bookModal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden
+        class="fixed inset-0 bg-slate-900/65 z-[1000] flex justify-center items-center p-5">
+        <div class="bg-white rounded-[14px] p-7 relative shadow-2xl max-h-[90vh] overflow-y-auto text-slate-800 max-w-[660px] w-full">
+            <button type="button" id="closeBookModal" aria-label="Pencereyi kapat"
+                class="absolute top-3.5 right-4 border-0 bg-transparent text-[28px] leading-none text-slate-400 hover:text-[#e63946] cursor-pointer">&times;</button>
+            <div class="flex flex-col sm:flex-row gap-6 items-center sm:items-start text-center sm:text-left">
+                <img id="modal-img" src="" alt="Kitap Kapağı"
+                    class="w-[200px] h-[290px] object-contain bg-slate-50 p-2.5 rounded-lg shrink-0">
+                <div class="flex-1 w-full">
+                    <h2 id="modal-title" class="m-0 mb-2 text-2xl font-bold text-navy"></h2>
+                    <p class="m-0 mb-2 text-sm"><strong>Yazar:</strong> <span id="modal-author"></span></p>
+                    <p class="text-[22px] font-bold text-accent-dark my-2.5" id="modal-price"></p>
+
+                    <div class="bg-[#f4f6f9] px-3.5 py-3 rounded-lg my-3.5 text-sm text-left space-y-1">
+                        <p class="m-0"><strong>Sayfa Sayısı:</strong> <span id="modal-pages"></span></p>
+                        <p class="m-0"><strong>Yayınevi:</strong> <span id="modal-publisher"></span></p>
+                        <p class="m-0"><strong>Basım Yılı:</strong> <span id="modal-year"></span></p>
+                        <p class="m-0"><strong>Stok:</strong> <span id="modal-stock"></span></p>
+                    </div>
+
+                    <div class="text-left">
+                        <h3 class="m-0 mb-1.5 text-[15px] font-bold text-navy">Kitap Özeti</h3>
+                        <p id="modal-summary" class="m-0 text-sm text-slate-600 leading-relaxed"></p>
+                    </div>
+
+                    <div class="flex items-stretch gap-2.5 mt-4">
+                        <div class="inline-flex items-stretch h-11 border border-slate-200 rounded-lg overflow-hidden bg-slate-100 shrink-0" aria-label="Kitap adedi">
+                            <button type="button" id="modal-qty-dec" aria-label="Adedi azalt"
+                                class="w-9 border-0 bg-transparent text-navy font-bold text-base cursor-pointer inline-flex items-center justify-center hover:bg-navy hover:text-white transition-colors">&minus;</button>
+                            <input type="number" id="modal-qty-input" value="1" min="1" inputmode="numeric" aria-label="Adet"
+                                class="qty-input w-12 border-x border-slate-200 bg-white text-navy font-semibold text-sm text-center px-0.5 focus:outline-none">
+                            <button type="button" id="modal-qty-inc" aria-label="Adedi artır"
+                                class="w-9 border-0 bg-transparent text-navy font-bold text-base cursor-pointer inline-flex items-center justify-center hover:bg-navy hover:text-white transition-colors">+</button>
+                        </div>
+                        <button type="button" id="modal-add-btn"
+                            class="flex-1 border-0 rounded-lg px-4 py-2.5 bg-accent hover:bg-accent-dark text-white font-semibold text-[14.5px] cursor-pointer transition-colors">Sepete Ekle</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cart-modal-title" hidden
+        class="fixed inset-0 bg-slate-900/65 z-[1000] flex justify-center items-center p-5">
+        <div class="bg-white rounded-[14px] p-7 relative shadow-2xl max-h-[90vh] overflow-y-auto text-slate-800 max-w-[520px] w-full">
+            <button type="button" id="closeCartModal" aria-label="Sepeti kapat"
+                class="absolute top-3.5 right-4 border-0 bg-transparent text-[28px] leading-none text-slate-400 hover:text-[#e63946] cursor-pointer">&times;</button>
+            <h2 id="cart-modal-title" class="m-0 text-2xl font-bold text-navy border-b-2 border-slate-200 pb-3">Alışveriş Özeti</h2>
+            <div id="cart-shipping-banner" class="mt-3 rounded-lg px-3.5 py-2.5 text-xs font-semibold hidden"></div>
+            <ul id="cart-items-list" class="list-none p-0 my-3.5 max-h-[300px] overflow-y-auto"></ul>
+            <div id="cart-breakdown" class="space-y-1.5 text-sm text-slate-600 pt-3 pb-2 border-t border-slate-200 hidden"></div>
+            <div class="flex justify-between items-center text-[17px] py-3.5 border-t-2 border-navy">
+                <span>Toplam Harcama:</span>
+                <strong id="cart-total-price" class="text-accent-dark text-[22px]">0₺</strong>
+            </div>
+            <div class="flex gap-2.5 mt-3">
+                <button type="button" id="clear-cart-btn"
+                    class="flex-1 border-0 rounded-lg px-4 py-2.5 bg-slate-400 hover:bg-slate-500 text-white font-semibold text-[14.5px] cursor-pointer transition-colors">Sepeti Temizle</button>
+                <button type="button" id="checkout-btn"
+                    class="flex-1 border-0 rounded-lg px-4 py-2.5 bg-accent hover:bg-accent-dark text-white font-semibold text-[14.5px] cursor-pointer transition-colors">Alışverişi Tamamla</button>
+            </div>
+        </div>
+    </div>
+
+    <footer id="contact" class="bg-navy-dark text-white/90 text-center py-5 px-4 text-sm">
+        <p class="my-1">İletişim: info@kitapdunyasi.com</p>
+        <p class="my-1">&copy; 2026 Kitap Dünyası. Tüm hakları saklıdır.</p>
+    </footer>
+
+    <script src="../JS/api.js"></script>
+    <script src="../JS/store-ui.js"></script>
+    <script src="../JS/main_page.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,34 @@
+
+html {
+    scroll-behavior: smooth;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.hero-banner {
+    background:
+        radial-gradient(circle at 85% 20%, rgba(240, 165, 0, 0.28), transparent 46%),
+        radial-gradient(circle at 12% 85%, rgba(240, 165, 0, 0.16), transparent 42%),
+        linear-gradient(135deg, #17283e 0%, #2c4a70 100%);
+}
+
+.no-scrollbar {
+    scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.qty-input {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.qty-input::-webkit-outer-spin-button,
+.qty-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
